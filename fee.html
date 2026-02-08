@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fee Payment | Student Portal</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="fee.css" />
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+
+</head>
+
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-school"></i>
+      <h2>Student Portal</h2>
+    </div>
+    <div class="user-info">
+      <img src="student.jpg" alt="Profile" class="user-img" />
+      <span>Kung Nita</span>
+    </div>
+  </header>
+
+  <div class="fee-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li><a href="view.html"><i class="fa-solid fa-book-open"></i> View Score</a></li>
+        <li><a href="history-att.html"><i class="fa-solid fa-calendar-check"></i> Attendance History</a></li>
+        <li class="active"><a href="fee.html"><i class="fa-solid fa-credit-card"></i> Fee Payment</a></li>
+        <li><a href="updateinfo.html"><i class="fa-solid fa-pen-to-square"></i> Update Info</a></li>
+        <button class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </ul>
+      
+    </aside>
+
+    <!-- Main Content -->
+    <main class="fee-content">
+      <h1>Fee Payment Details</h1>
+      <p>Manage and review your tuition fee records, payment history, and pending balances.</p>
+
+      <!-- Button Section -->
+     <div class="top-actions">
+        <button class="pay-btn" onclick="showPayPopup()">
+          <i class="fa-solid fa-credit-card"></i> Pay Now
+
+          <button class="download-top-btn" onclick="downloadPDF()">
+            <i class="fa-solid fa-download"></i> Download Receipt
+          </button>
+           </button>
+             <button class="history-btn" onclick="downloadHistoryPDF()">
+              <i class="fa-solid fa-clock-rotate-left"></i> History Pay
+             </button>
+
+      </div>
+      <!-- PAYMENT HISTORY SECTION (Hidden at first) -->
+<section id="historyTable" class="history-section" style="display:none;">
+  <h2>Payment History</h2>
+
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th>Receipt ID</th>
+        <th>Term</th>
+        <th>Amount Paid ($)</th>
+        <th>Payment Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>#FP001</td>
+        <td>2025 - Term 1</td>
+        <td>$250</td>
+        <td>05 Aug 2025</td>
+        <td><span class="status paid">Paid</span></td>
+      </tr>
+
+      <tr>
+        <td>#FP002</td>
+        <td>2025 - Term 1</td>
+        <td>$100</td>
+        <td>05 Sep 2025</td>
+        <td><span class="status paid">Paid</span></td>
+      </tr>
+
+      <tr>
+        <td>#FP003</td>
+        <td>2025 - Term 2</td>
+        <td>$0</td>
+        <td>-</td>
+        <td><span class="status pending">Pending</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+      <!-- PAYMENT POPUP -->
+<div id="payPopup" class="pay-popup">
+  <div class="pay-box">
+
+    <h2>Payment Information</h2>
+
+    <div class="pay-info">
+      <p><strong>Name:</strong> Kung Nita</p>
+      <p><strong>Class:</strong> 10A</p>
+      <p><strong>Year:</strong> 2025</p>
+      <p><strong>Amount To Pay:</strong> <span id="amountToPay">$100</span></p>
+    </div>
+
+    <div class="qr-section">
+      <div class="qr-item">
+        <h3>ABA Pay (USD)</h3>
+        <div id="qrABA"></div>
+      </div>
+
+      <div class="qr-item">
+        <h3>KHQR</h3>
+        <div id="qrKHQR"></div>
+      </div>
+    </div>
+
+    <button class="close-btn" onclick="closePayPopup()">Close</button>
+  </div>
+</div>
+
+
+      <!-- Fee Table -->
+      <section class="fee-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Receipt ID</th>
+              <th>Year / Term</th>
+              <th>Amount Due ($)</th>
+              <th>Amount Paid ($)</th>
+              <th>Remaining ($)</th>
+              <th>Payment Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#FP001</td>
+              <td>
+                <select class="year-select">
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+                <select class="term-select">
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                </select>
+              </td>
+              <td>500</td>
+              <td>250</td>
+              <td>250</td>
+              <td>05 Aug 2025</td>
+              <td><span class="status paid">Paid</span></td>
+            </tr>
+
+            <tr>
+              <td>#FP002</td>
+              <td>
+                <select class="year-select">
+                  <option value="2025" selected>2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+                <select class="term-select">
+                  <option value="Term 1" selected>Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                </select>
+              </td>
+              <td>100</td>
+              <td>100</td>
+              <td>0</td>
+              <td>05 Sep 2025</td>
+              <td><span class="status paid">Paid</span></td>
+            </tr>
+
+            <tr>
+              <td>#FP003</td>
+              <td>
+                <select class="year-select">
+                  <option value="2025" selected>2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+                <select class="term-select">
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2" selected>Term 2</option>
+                </select>
+              </td>
+              <td>100</td>
+              <td>0</td>
+              <td>100</td>
+              <td>-</td>
+              <td><span class="status pending">Pending</span></td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <th colspan="2">Total Paid</th>
+              <td colspan="5">$200</td>
+            </tr>
+            <tr>
+              <th colspan="2">Outstanding Balance</th>
+              <td colspan="5">$100</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Alert confirmation for changing Year/Term
+    document.querySelectorAll(".year-select, .term-select").forEach(select => {
+      select.addEventListener("change", () => {
+        alert("Year or Term changed successfully!");
+      });
+    });
+    async function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+
+  // Colors
+  const blue = [0, 123, 255];
+  const grayText = [80, 80, 80];
+
+  // HEADER BAR
+  pdf.setFillColor(blue[0], blue[1], blue[2]);
+  pdf.rect(0, 0, 210, 25, "F"); 
+
+  pdf.setFont("Helvetica", "bold");
+  pdf.setTextColor(255, 255, 255);
+  pdf.setFontSize(18);
+  pdf.text("Fee Payment Receipt", 105, 16, { align: "center" });
+
+  // SECTION TITLE: Student Info
+  pdf.setFontSize(14);
+  pdf.setTextColor(blue[0], blue[1], blue[2]);
+  pdf.text("Student Information", 20, 40);
+
+  // Student Info Box
+  pdf.setDrawColor(blue[0], blue[1], blue[2]);
+  pdf.roundedRect(15, 45, 180, 30, 3, 3);
+  pdf.setFontSize(12);
+  pdf.setTextColor(grayText[0], grayText[1], grayText[2]);
+
+  pdf.text("Student Name: Kung Nita", 25, 60);
+  pdf.text("ID Card: STU12345", 25, 70);
+
+  // Divider
+  pdf.setDrawColor(200, 200, 200);
+  pdf.line(15, 85, 195, 85);
+
+  // SECTION TITLE: Receipt Records
+  pdf.setFontSize(14);
+  pdf.setTextColor(blue[0], blue[1], blue[2]);
+  pdf.text("Payment Records", 20, 100);
+
+  // Records Box
+  pdf.setDrawColor(blue[0], blue[1], blue[2]);
+  pdf.roundedRect(15, 105, 180, 55, 3, 3);
+
+  pdf.setFontSize(12);
+  pdf.setTextColor(grayText[0], grayText[1], grayText[2]);
+
+  pdf.text("#FP001 : Paid $250   | Remaining $250 | 05 Aug 2025", 25, 120);
+  pdf.text("#FP002 : Paid $100   | Remaining $0   | 05 Sep 2025", 25, 130);
+  pdf.text("#FP003 : Paid $0     | Remaining $100 | Pending", 25, 140);
+
+  // Divider
+  pdf.setDrawColor(200, 200, 200);
+  pdf.line(15, 165, 195, 165);
+
+  // Totals Section
+  pdf.setFontSize(14);
+  pdf.setTextColor(blue[0], blue[1], blue[2]);
+  pdf.text("Summary", 20, 180);
+
+  pdf.setDrawColor(blue[0], blue[1], blue[2]);
+  pdf.roundedRect(15, 185, 180, 25, 3, 3);
+
+  pdf.setFont("Helvetica", "bold");
+  pdf.setFontSize(12);
+  pdf.setTextColor(grayText[0], grayText[1], grayText[2]);
+
+  pdf.text("Total Paid: $200", 25, 200);
+  pdf.text("Outstanding Balance: $100", 115, 200);
+
+  // Save PDF
+  pdf.save("Fee_Receipt.pdf");
+}
+function showPayPopup() {
+  document.getElementById("payPopup").style.display = "flex";
+
+  // Clear old QR codes
+  document.getElementById("qrABA").innerHTML = "";
+  document.getElementById("qrKHQR").innerHTML = "";
+
+  // SAMPLE PAYMENT DETAILS
+  let name = "Kung Nita";
+  let className = "10A";
+  let year = "2025";
+  let amount = "100"; // USD
+
+  // Update amount if needed
+  document.getElementById("amountToPay").innerText = "$" + amount;
+
+  // ABA USD QR DATA SAMPLE (change later)
+  const abaData = `ABA_PAY|NAME=${name}|AMOUNT=${amount}|CURRENCY=USD`;
+
+  // KHQR DATA SAMPLE (change later)
+  const khqrData = `KHQR_PAY|NAME=${name}|AMOUNT=${amount}|CURRENCY=KHR`;
+
+  // Generate ABA QR
+  new QRCode(document.getElementById("qrABA"), {
+    text: abaData,
+    width: 150,
+    height: 150
+  });
+
+  // Generate KHQR QR
+  new QRCode(document.getElementById("qrKHQR"), {
+    text: khqrData,
+    width: 150,
+    height: 150
+  });
+}
+
+function closePayPopup() {
+  document.getElementById("payPopup").style.display = "none";
+}
+function showHistory() {
+  document.getElementById("historyTable").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+function downloadHistoryPDF() {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF("p", "mm", "a4");
+
+  // Header style
+  pdf.setFillColor(0, 123, 255);
+  pdf.rect(0, 0, 210, 20, "F");
+  pdf.setFontSize(16);
+  pdf.setTextColor(255, 255, 255);
+  pdf.text("Payment History Report", 105, 13, { align: "center" });
+
+  // Section Title
+  pdf.setFontSize(13);
+  pdf.setTextColor(0, 0, 0);
+  pdf.text("All Past Payments", 15, 35);
+
+  // Table header style
+  pdf.setFontSize(11);
+  pdf.setFont("Helvetica", "bold");
+
+  const headers = [["Receipt ID", "Term", "Paid ($)", "Date", "Status"]];
+
+  const rows = [
+    ["#FP001", "2025 - Term 1", "$250", "05 Aug 2025", "Paid"],
+    ["#FP002", "2025 - Term 1", "$100", "05 Sep 2025", "Paid"],
+    ["#FP003", "2025 - Term 2", "$0", "-", "Pending"]
+  ];
+
+  pdf.autoTable({
+    startY: 40,
+    head: headers,
+    body: rows,
+    headStyles: { fillColor: [0, 123, 255], textColor: 255 },
+    styles: { fontSize: 11 }
+  });
+
+  pdf.save("Payment_History.pdf");
+}
+document.querySelector(".logout").addEventListener("click", function() {
+    const confirmLogout = confirm("Are you sure to log out?");
+    if (confirmLogout) {
+      // Optional: clear any stored login info
+      localStorage.clear();
+      sessionStorage.clear();
+
+      // Redirect to login page
+      window.location.href = "formlogin.html";  // change to your real login file name
+    }
+  });
+
+  </script>
+</body>
+</html>

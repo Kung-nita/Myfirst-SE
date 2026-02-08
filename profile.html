@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile | School Management System</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-school"></i>
+      <h2>Student Portal</h2>
+    </div>
+    <div class="user-info">
+      <img src="student.jpg" alt="Profile" class="user-img" />
+      <span>Kung Nita</span>
+    </div>
+  </header>
+
+  <div class="profile-container">
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li class="active"><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li><a href="view.html"><i class="fa-solid fa-book-open"></i> view score</a></li>
+        <li><a href="history-att.html"><i class="fa-solid fa-calendar-check"></i> Attendance history</a></li>
+        <li><a href="fee.html"><i class="fa-solid fa-credit-card"></i> Fee Payment</a></li>
+        <li><a href="updateinfo.html"><i class="fa-solid fa-pen-to-square"></i> Update Info</a></li>
+        <button class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </ul>
+      
+    </aside>
+
+    <main class="profile-content">
+      <section class="profile-card">
+        <h1>Student Profile</h1>
+        <div class="profile-header">
+          <img src="student.jpg" alt="Student Photo" class="profile-photo" />
+          <h2>Kung Nita</h2>
+          <p>ID Card: STU12345</p>
+        </div>
+
+        <div class="profile-details">
+          <table>
+            <tr>
+              <th>Full Name</th>
+              <td>Kung Nita</td>
+            </tr>
+            <tr>
+              <th>Gender</th>
+              <td>Male</td>
+            </tr>
+            <tr>
+              <th>Class</th>
+              <td>10A</td>
+            </tr>
+            <tr>
+              <th>Year</th>
+              <td>2025</td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td>Kungnita@student.edu.kh</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+  document.querySelector(".logout").addEventListener("click", function() {
+    const confirmLogout = confirm("Are you sure to log out?");
+    if (confirmLogout) {
+      // Optional: clear any stored login info
+      localStorage.clear();
+      sessionStorage.clear();
+
+      // Redirect to login page
+      window.location.href = "formlogin.html";  // change to your real login file name
+    }
+  });
+</script>
+  
+</body>
+</html>

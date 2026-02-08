@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance History | Student Portal</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="history-att.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+</head>
+
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-school"></i>
+      <h2>Student Portal</h2>
+    </div>
+    <div class="user-info">
+      <img src="student.jpg" alt="Profile" class="user-img" />
+      <span>Kung Nita</span>
+    </div>
+  </header>
+
+  <div class="att-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li><a href="view.html"><i class="fa-solid fa-book-open"></i> View Score</a></li>
+        <li class="active"><a href="history-att.html"><i class="fa-solid fa-calendar-check"></i> Attendance history</a></li>
+        <li><a href="fee.html"><i class="fa-solid fa-credit-card"></i> Fee Payment</a></li>
+        <li><a href="updateinfo.html"><i class="fa-solid fa-pen-to-square"></i> Update Info</a></li>
+        <button class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </ul>
+      
+    </aside>
+
+    <!-- Main Content -->
+    <main class="att-content">
+      <h1>Attendance History</h1>
+      <p>Track your attendance for each months day.</p>
+      <!--  filter date  -->
+      <div class="date-filter">
+       <label>From:</label>
+      <input type="date" id="fromDate">
+
+      <label>To:</label>
+      <input type="date" id="toDate">
+
+      <button class="filter-btn" onclick="filterAttendance()">Filter</button>
+       </div>
+
+
+
+      <div class="att-btn-container">
+        <button class="att-btn" onclick="downloadDailyPDF()">Daily</button>
+        <button class="att-btn" onclick="downloadWeeklyPDF()">Weekly</button>
+        <button class="att-btn" onclick="downloadMonthlyPDF()">Monthly</button>
+      </div>
+
+
+      <div class="summary">
+        <div class="card present">
+          <h3>Present</h3>
+          <p>one months</p>
+        </div>
+        <div class="card absent">
+          <h3>Absent</h3>
+          <p>3 Days</p>
+        </div>
+        <div class="card late">
+          <h3>Late</h3>
+          <p>1 Day</p>
+        </div>
+        <div class="card permission">
+            <h3>permission</h3>
+            <p>count</p>
+        </div>
+      </div>
+
+      <section class="att-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Day</th>
+              <th>permission day</th>
+              <th>Status</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01 Oct 2025</td>
+              <td>Wednesday</td>
+              <td>Wednesday</td>
+              <td><span class="status present">permission</span></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>02 Oct 2025</td>
+              <td>Thursday</td>
+              <td>-</td>
+              <td><span class="status absent">Absent</span></td>
+              <td>Sick Leave</td>
+            </tr>
+            <tr>
+              <td>03 Oct 2025</td>
+              <td>Friday</td>
+              <td>-</td>
+              <td><span class="status late">Late</span></td>
+              <td>Traffic delay</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+ <script>
+function generatePDF(title, rows) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFont("Helvetica", "bold");
+  doc.setFontSize(18);
+  doc.text("Attendance Report - " + title, 15, 20);
+
+  doc.autoTable({
+    head: [["Date", "Day", "Permission", "Status", "Remarks"]],
+    body: rows,
+    startY: 30,
+    styles: { fontSize: 10 },
+    headStyles: { fillColor: [0, 123, 255], textColor: 255 }
+  });
+
+  doc.save("Attendance_" + title + ".pdf");
+}
+
+/* ---------------- DAILY PDF ------------------- */
+function downloadDailyPDF() {
+  let dailyRows = [
+    ["01 Oct 2025", "Wednesday", "Wednesday", "Permission", "-"],
+    ["02 Oct 2025", "Thursday", "-", "Absent", "Sick Leave"],
+    ["03 Oct 2025", "Friday", "-", "Late", "Traffic Delay"],
+  ];
+
+  generatePDF("Daily", dailyRows);
+}
+
+/* ---------------- WEEKLY PDF ------------------- */
+function downloadWeeklyPDF() {
+  let weeklyRows = [
+    ["01–07 Oct 2025", "Mon–Sun", "1 Day", "3 Days Absent", "1 Late"],
+  ];
+
+  generatePDF("Weekly", weeklyRows);
+}
+
+/* ---------------- MONTHLY PDF ------------------- */
+function downloadMonthlyPDF() {
+  let monthlyRows = [
+    ["October 2025", "22 Days", "2 Days", "3 Absent", "2 Permission"],
+  ];
+
+  generatePDF("Monthly", monthlyRows);
+}
+function getTableData() {
+  const rows = document.querySelectorAll(".att-table tbody tr");
+  let data = [];
+
+  rows.forEach(row => {
+    const cells = row.querySelectorAll("td");
+    data.push({
+      date: cells[0].innerText.trim(),
+      day: cells[1].innerText.trim(),
+      permission: cells[2].innerText.trim(),
+      status: cells[3].innerText.trim(),
+      remarks: cells[4].innerText.trim()
+    });
+  });
+
+  return data;
+}
+let filteredData = [];
+
+function filterAttendance() {
+  const from = document.getElementById("fromDate").value;
+  const to = document.getElementById("toDate").value;
+
+  if (!from || !to) {
+    alert("Please select both From and To dates.");
+    return;
+  }
+
+  const data = getTableData();
+
+  filteredData = data.filter(row => {
+    const rowDate = new Date(row.date);
+    return rowDate >= new Date(from) && rowDate <= new Date(to);
+  });
+
+  alert("Filtered " + filteredData.length + " records.");
+}
+function formatForPDF(data) {
+  return data.map(row => [
+    row.date,
+    row.day,
+    row.permission,
+    row.status,
+    row.remarks
+  ]);
+}
+
+/* ---------------- DAILY PDF ------------------- */
+function downloadDailyPDF() {
+  let rows = filteredData.length > 0 ? filteredData : getTableData();
+  generatePDF("Daily", formatForPDF(rows));
+}
+
+/* ---------------- WEEKLY PDF ------------------- */
+function downloadWeeklyPDF() {
+  let rows = filteredData.length > 0 ? filteredData : getTableData();
+  generatePDF("Weekly", formatForPDF(rows));
+}
+
+/* ---------------- MONTHLY PDF ------------------- */
+function downloadMonthlyPDF() {
+  let rows = filteredData.length > 0 ? filteredData : getTableData();
+  generatePDF("Monthly", formatForPDF(rows));
+}
+document.querySelector(".logout").addEventListener("click", function() {
+    const confirmLogout = confirm("Are you sure to log out?");
+    if (confirmLogout) {
+      // Optional: clear any stored login info
+      localStorage.clear();
+      sessionStorage.clear();
+
+      // Redirect to login page
+      window.location.href = "formlogin.html";  // change to your real login file name
+    }
+  });
+</script>
+</body>
+</html>

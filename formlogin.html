@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="formlogin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-container">
+      <div class="left-section">
+        <h1>Hello!</h1>
+        <p>Please Sign in to your account</p>
+        
+        
+        <form id="loginForm">
+  <!-- USER TYPE -->
+  <div class="input-box">
+    <i class="fa-solid fa-user"></i>
+    <select id="userType" required>
+      <option value="">Select User Type</option>
+      <option value="admin">Admin</option>
+      <option value="student">Student</option>
+    </select>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="input-box">
+    <i class="fa-solid fa-envelope"></i>
+    <input id="email" type="email" placeholder="E-mail" required>
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="input-box">
+    <i class="fa-solid fa-lock"></i>
+    <input id="password" type="password" placeholder="Password" required>
+    <i class="fa-regular fa-eye"></i>
+  </div>
+
+  <div class="remember-forgot">
+    <label><input type="checkbox"> Remember me</label>
+    <a href="#">Forgot password?</a>
+  </div>
+
+  <button type="submit" class="btn"><a href="dashboard.html">SIGN IN</a></button>
+
+ <p class="create-account">
+  Don’t have an account? <a href="register-acc.html">Create</a>
+</p>
+
+</form>
+      <div class="right-section">
+    <div class="welcome-box">
+        <h2>Welcome to Our Student Portal</h2>
+        <p>
+            Easily access your profile, view your scores, track attendance history, 
+            manage payments, and update your information anytime.
+        </p>
+    </div>
+</div>
+  <script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const type = document.getElementById("userType").value;
+  const email = document.getElementById("email").value;
+  const pass = document.getElementById("password").value;
+
+  // Fake Admin Account
+  const adminEmail = "admin@gmail.com";
+  const adminPass = "admin123";
+
+  // Fake Student Account
+  const studentEmail = "student@gmail.com";
+  const studentPass = "student123";
+
+  if (type === "") {
+    alert("Please select user type!");
+    return;
+  }
+
+  if (type === "admin") {
+    if (email === adminEmail && pass === adminPass) {
+      alert("Admin Login Success!");
+      window.location.href = "admin_dashboard.html";
+    } else {
+      alert("Incorrect Admin Email or Password");
+    }
+  }
+
+  if (type === "student") {
+    if (email === studentEmail && pass === studentPass) {
+      alert("Student Login Success!");
+      window.location.href = "dashboard.html";
+    } else {
+      alert("Incorrect Student Email or Password");
+    }
+  }
+
+});
+</script>
+
+</body>
+</html>

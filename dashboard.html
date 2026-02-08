@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | School Management System</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="dashboard.css" />
+
+  
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-school"></i>
+      <h2>Student Portal</h2>
+    </div>
+    <div class="user-info">
+      <img src="student.jpg" alt="Profile" class="user-img" />
+      <span>Kung Nita</span>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <ul>
+         <li class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+        <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li><a href="view.html"><i class="fa-solid fa-book-open"></i> view score</a></li>
+        <li><a href="history-att.html"><i class="fa-solid fa-calendar-check"></i> Attendance history</a></li>
+        <li><a href="fee.html"><i class="fa-solid fa-credit-card"></i> Fee Payment</a></li>
+        <li><a href="updateinfo.html"><i class="fa-solid fa-pen-to-square"></i> Update Info</a></li>
+        <button class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <p>Here's a quick overview of your school activities.</p>
+
+      <div class="cards">
+           <div class="card white">
+          <i class="fa-solid fa-user-graduate"></i>
+          <h3>Profile</h3>
+          <p>View your personal information.</p>
+        </div>
+    
+       
+        <div class="card white">
+          <i class="fa-solid fa-book"></i>
+          <h3>View score</h3>
+          <p>Check your results and subjects.</p>
+        </div>
+        <div class="card white">
+          <i class="fa-solid fa-calendar-check"></i>
+          <h3>Attendance history</h3>
+          <p>See your attendance record.</p>
+        </div>
+        <div class="card white">
+          <i class="fa-solid fa-credit-card"></i>
+          <h3>Fee Payment</h3>
+          <p>Track paid and pending fees.</p>
+        </div>
+        <div>
+          <div class="card white">
+            <i class="fa-solid fa-credit-card"></i>
+            <h3>update Info</h3>
+            <p>You can update your information</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="summary">
+        <h2>Quick Summary</h2>
+        <table>
+          <tr>
+            <th>Section</th>
+            <th>Status</th>
+            <th>Last Updated</th>
+          </tr>
+          <tr>
+            <td>Profile</td>
+            <td>Complete</td>
+            <td>10 Oct 2025</td>
+          </tr>
+          <tr>
+            <td>Attendance</td>
+            <td>95%</td>
+            <td>11 Oct 2025</td>
+          </tr>
+          <tr>
+            <td>Fees</td>
+            <td>Paid (Oct)</td>
+            <td>05 Oct 2025</td>
+          </tr>
+          <tr>
+            <td>updateinfo</td>
+            <td>yesterday</td>
+            <td>10 Nov 2025</td>
+          </tr>
+        </table>
+      </section>
+    </main>
+  </div>
+<script>
+  document.querySelector(".logout").addEventListener("click", function() {
+    const confirmLogout = confirm("Are you sure to log out?");
+    if (confirmLogout) {
+      // Optional: clear any stored login info
+      localStorage.clear();
+      sessionStorage.clear();
+
+      // Redirect to login page
+      window.location.href = "formlogin.html";  // change to your real login file name
+    }
+  });
+</script>
+
+
+
+</body>
+</html>

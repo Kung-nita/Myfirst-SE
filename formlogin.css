@@ -1,0 +1,237 @@
+/* -----------------------------------
+   Global Reset & Base Styles
+----------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eef1f7;
+}
+
+
+/* -----------------------------------
+   Login Wrapper
+----------------------------------- */
+.login-wrapper {
+  background: linear-gradient(135deg, #1FA2FF, #12D8FA, #A6FFCB);
+  padding: 45px;
+  border-radius: 35px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+  max-width: 1100px;
+  width: 100%;
+}
+
+
+.login-container {
+  display: flex;
+  background: #fff;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 520px;
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+/* sign in buuton
+.btn {
+  background: linear-gradient(90deg, #1FA2FF, #12D8FA);
+} */
+
+
+/* -----------------------------------
+   Left Section
+----------------------------------- */
+.left-section,
+.right-section {
+  flex: 1;
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+.left-section h1 {
+  font-size: 30px;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.left-section p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+.right-section {
+  flex: 1;
+  padding: 35px;  /* ⬅️ reduced from 50px */
+}
+
+/* -----------------------------------
+   Input Box
+----------------------------------- */
+.input-box {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.input-box i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #1FA2FF;
+
+}
+
+.input-box .fa-eye {
+  left: auto;
+  right: 15px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.input-box input,
+.input-box select {
+  width: 100%;
+  padding: 12px 45px 12px 45px;
+  border: none;
+  outline: none;
+  border-radius: 30px;
+  background: #f1f3f9;
+  font-size: 14px;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+}
+
+.input-box input:focus,
+.input-box select:focus {
+  background: #fff;
+  box-shadow: 0 0 6px rgba(122, 73, 255, 0.35);
+}
+
+/* -----------------------------------
+   Remember & Forgot
+----------------------------------- */
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.remember-forgot a {
+  color: #6a11cb;
+  text-decoration: none;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+/* -----------------------------------
+   Button
+----------------------------------- */
+.btn {
+  width: 100%;
+  background: linear-gradient(90deg, #1FA2FF, #12D8FA);
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  color: #fff;
+  transition: 0.25s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(80, 80, 255, 0.4);
+}
+
+/* -----------------------------------
+   Create Account Link
+----------------------------------- */
+.create-account {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.create-account a {
+  color: #6a11cb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.create-account a:hover {
+  text-decoration: underline;
+}
+
+/* -----------------------------------
+   Right Section
+----------------------------------- */
+/* Right Section Beautiful Design */
+.right-section {
+  flex: 1;
+  background: linear-gradient(135deg, #1FA2FF, #12D8FA);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  border-radius: 0 20px 20px 0;
+}
+
+.welcome-box {
+  text-align: center;
+  max-width: 320px;
+}
+
+.welcome-box h2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.welcome-box p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+.welcome-img {
+  width: 90%;
+  margin-top: 10px;
+  filter: drop-shadow(0px 3px 10px rgba(0,0,0,0.25));
+}
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .right-section {
+    border-radius: 0 0 20px 20px;
+    padding: 30px;
+  }
+
+  .left-section {
+    padding: 30px;
+  }
+}
+
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Score | Student Portal</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="view.css" />
+</head>
+
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-school"></i>
+      <h2>Student Portal</h2>
+    </div>
+    <div class="user-info">
+      <img src="student.jpg" alt="Profile" class="user-img" />
+      <span>Kung Nita</span>
+    </div>
+  </header>
+
+  <div class="score-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li class="active"><a href="view.html"><i class="fa-solid fa-book-open"></i> View Score</a></li>
+        <li><a href="history-att.html"><i class="fa-solid fa-calendar-check"></i> Attendance history</a></li>
+        <li><a href="fee.html"><i class="fa-solid fa-credit-card"></i> Fee Payment</a></li>
+        <li><a href="updateinfo.html"><i class="fa-solid fa-pen-to-square"></i> Update Info</a></li>
+        <button class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="score-content">
+      <h1>View Score</h1>
+      <p>Check your total scores by subject below.</p>
+
+      <section class="score-card">
+        <table id="scoreTable">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Score</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Khmer</td><td>85</td><td>B+</td></tr>
+            <tr><td>Math</td><td>90</td><td>A</td></tr>
+            <tr><td>Physical</td><td>88</td><td>A-</td></tr>
+            <tr><td>Chemistry</td><td>75</td><td>B</td></tr>
+            <tr><td>History</td><td>80</td><td>B+</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>Total Score</th>
+              <td colspan="2" id="totalScore">0</td>
+            </tr>
+            <tr>
+              <th>Average Grade</th>
+              <td colspan="2" id="averageGrade">-</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Calculate total and average score
+    const rows = document.querySelectorAll("#scoreTable tbody tr");
+    let total = 0;
+
+    rows.forEach(row => {
+      const score = parseFloat(row.children[1].textContent);
+      if (!isNaN(score)) total += score;
+    });
+
+    // Display total score
+    document.getElementById("totalScore").textContent = total;
+
+    // Calculate and display average grade
+    const average = (total / rows.length).toFixed(2);
+    document.getElementById("averageGrade").textContent = average;
+
+    //logout
+    document.querySelector(".logout").addEventListener("click", function() {
+    const confirmLogout = confirm("Are you sure to log out?");
+    if (confirmLogout) {
+      // Optional: clear any stored login info
+      localStorage.clear();
+      sessionStorage.clear();
+
+      // Redirect to login page
+      window.location.href = "formlogin.html";  // change to your real login file name
+    }
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eef1f7;
+  min-height: 100vh;
+
+}
+
+
+.create-wrapper {
+  background: linear-gradient(135deg, #1FA2FF, #12D8FA, #A6FFCB);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+  width: 420px;
+}
+
+.create-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+h1 {
+  text-align: center;
+  color: #004e92;
+}
+
+p {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  font-size: 14px;
+  color: #333;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 5px;
+  outline: none;
+}
+
+textarea {
+  height: 80px;
+}
+
+.btn-create {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #1FA2FF, #12D8FA);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-create:hover {
+  opacity: 0.9;
+}
+
+.hidden {
+  display: none;
+}
+
+.back {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.back a {
+  color: #2575fc;
+  text-decoration: none;
+}
